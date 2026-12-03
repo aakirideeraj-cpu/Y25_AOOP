@@ -85,7 +85,7 @@ The AOOP implementation is a Java desktop application. Swing handles screens, co
 
 ```mermaid
 flowchart TB
-    ACTORS["Actors: Patient | Doctor | Admin"]
+    ROLES["Actors: Patient | Doctor | Admin"]
 
     subgraph PRESENTATION["1. Presentation Layer – Java Swing"]
         LOGIN["Login / Registration"]
