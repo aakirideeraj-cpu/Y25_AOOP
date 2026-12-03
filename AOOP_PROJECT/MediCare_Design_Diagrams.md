@@ -1,8 +1,6 @@
 # MediCare – Smart Hospital Management System
 ## AOOP Project | Group 1 | Section S4
 
-These diagrams describe the proposed Java-based implementation of MediCare for Advanced Object-Oriented Programming. The project reuses the hospital-management domain from the DBMS project, but this version emphasizes Java, OOP design, Swing, JDBC, and MySQL.
-
 ---
 
 # 1. Entity Relationship (ER) Diagram
@@ -78,12 +76,6 @@ erDiagram
     APPOINTMENT ||--o| BILL : "may generate"
 ```
 
-### ER relationship notes
-- A USER account may have one PATIENT profile or one DOCTOR profile. Admin users are represented by the USER.role value and do not require a separate profile table.
-- A department can include many doctors; each doctor belongs to one department.
-- A patient and a doctor can each be associated with many appointments.
-- An appointment may have zero or one medical record and zero or one bill. The unique foreign keys in MEDICAL_RECORD and BILL enforce the one-to-one maximum.
-- Primary keys (PK) uniquely identify rows; foreign keys (FK) connect related tables. Email is unique (UK).
 
 ---
 
@@ -161,36 +153,5 @@ flowchart TB
     JDBC <--> DB
 ```
 
-### Layer responsibilities
 
-| Layer | Responsibility |
-|---|---|
-| Presentation | Java Swing forms and role-based dashboards; displays results and collects input. |
-| Application / Service | Validates input and applies login, appointment, records, and billing rules. |
-| Domain / OOP Model | Java classes and interfaces represent users and hospital entities; demonstrates encapsulation, inheritance, abstraction, and polymorphism. |
-| Data Access | DAO classes isolate SQL operations; JDBC uses prepared statements to communicate with MySQL. |
-| Database | Stores user, patient, doctor, department, appointment, medical-record, and billing data. |
 
-### Example: appointment booking flow
-1. The patient selects a doctor and an available date/time in the Swing interface.
-2. The controller passes the request to the Appointment Service.
-3. The service validates the request and checks that the selected slot is available.
-4. The Appointment DAO uses JDBC and a prepared statement to save the appointment in MySQL.
-5. The result is returned to the interface and displayed to the patient.
-
----
-
-## AOOP concepts demonstrated by this design
-
-- **Encapsulation:** entity fields are private and accessed through validated methods.
-- **Inheritance:** an abstract User class can be extended by Patient, Doctor, and Admin.
-- **Abstraction:** service contracts and abstract domain classes expose essential operations.
-- **Polymorphism:** role-specific implementations provide different dashboard and permission behaviour.
-- **Interfaces:** Payment and Notification define contracts for interchangeable implementations.
-- **Collections:** Java collections can hold retrieved doctor and appointment lists.
-- **Exception handling:** validation, booking conflicts, and database errors are handled safely.
-- **JDBC:** DAO implementations persist and retrieve records from MySQL.
-- **Multithreading:** optional background tasks (for example, report generation or reminders) can run without freezing the GUI.
-- **File handling:** reports or billing receipts can be exported to files.
-
-> Implementation note: The diagrams are the planned design. Optional functions such as notifications, report export, and payment processing should be included in the final application only if the team implements them.
